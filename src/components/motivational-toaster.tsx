@@ -1,28 +1,21 @@
+
 'use client';
 
 import { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
-const motivationalMessages = [
+const streakReminderMessages = [
   {
-    title: 'Keep Going! ✨',
-    description: 'Every step you take brings you closer to your goal. You can do it!',
+    title: 'Psst! Your streak is waiting! 👀',
+    description: "Don't let your streak flame out! 🔥 Come back to keep it alive. We miss you! 😢",
+  },
+   {
+    title: 'A Wild Streak Appears!  Pokeball, Go!',
+    description: 'Catch your daily visit to keep your streak! Gotta catch \'em all! 🔴⚪',
   },
   {
-    title: 'Dream Big! 🚀',
-    description: 'Your ambition is your power. Keep chasing those dreams!',
-  },
-  {
-    title: 'You Got This! 💪',
-    description: 'Believe in yourself and all that you are. Know that there is something inside you that is greater than any obstacle.',
-  },
-  {
-    title: 'Stay Focused! 🎯',
-    description: 'The secret of your future is hidden in your daily routine. Stay consistent!',
-  },
-  {
-    title: 'Progress, Not Perfection! 🌱',
-    description: 'Small improvements every day lead to stunning results. Keep growing!',
+    title: 'Your Streak is Calling... 📞',
+    description: '...and it says it misses you! Visit daily to keep the connection strong.',
   },
 ];
 
@@ -32,17 +25,14 @@ export function MotivationalToaster() {
   useEffect(() => {
     const showMotivationalToast = () => {
       const randomMessage =
-        motivationalMessages[
-          Math.floor(Math.random() * motivationalMessages.length)
+        streakReminderMessages[
+          Math.floor(Math.random() * streakReminderMessages.length)
         ];
       toast(randomMessage);
     };
 
     // Show a toast every 4 hours
     const intervalId = setInterval(showMotivationalToast, 4 * 60 * 60 * 1000);
-
-    // Show one on initial load as well
-    showMotivationalToast();
 
     // Clean up the interval on component unmount
     return () => clearInterval(intervalId);

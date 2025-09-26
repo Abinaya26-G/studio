@@ -15,9 +15,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Flame } from "lucide-react";
 import { useState, useEffect } from "react";
 import { differenceInCalendarDays, startOfToday } from 'date-fns';
+import { useToast } from "@/hooks/use-toast";
+
 
 function Streak() {
   const [streakDays, setStreakDays] = useState(0);
+  const { toast } = useToast();
 
   useEffect(() => {
     const today = startOfToday();
@@ -33,6 +36,10 @@ function Streak() {
       if (daysDifference === 1) {
         // Logged in yesterday, increment streak
         currentStreak = streak + 1;
+        toast({
+          title: `Wow, ${currentStreak}-day streak!`,
+          description: "You're on a roll! Keep the fire going! 🔥",
+        });
       } else if (daysDifference > 1) {
         // Missed more than a day, reset streak
         currentStreak = 1;
@@ -51,7 +58,7 @@ function Streak() {
       JSON.stringify({ streak: currentStreak, lastLogin: today.toISOString() })
     );
 
-  }, []);
+  }, [toast]);
 
   return (
     <Card className="flex flex-col">
