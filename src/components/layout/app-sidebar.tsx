@@ -8,6 +8,9 @@ import {
   Users,
   Briefcase,
   Target,
+  GraduationCap,
+  Building2,
+  Linkedin
 } from "lucide-react";
 import {
   Sidebar,
@@ -59,7 +62,7 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <Collapsible>
               <CollapsibleTrigger asChild>
-                <SidebarMenuButton tooltip="Resources" className="w-full justify-start" isActive={isActive('/resume-building') || isActive('/industry-reports')}>
+                <SidebarMenuButton tooltip="Resources" className="w-full justify-start" isActive={isActive('/resume-building') || isActive('/industry-reports') || isActive('/online-courses')}>
                   <BookOpen />
                   <span>Resources</span>
                 </SidebarMenuButton>
@@ -74,6 +77,35 @@ export function AppSidebar() {
                   <SidebarMenuSubItem>
                     <SidebarMenuSubButton asChild isActive={isActive('/industry-reports')}>
                       <Link href="/industry-reports">Industry Reports</Link>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton asChild isActive={isActive('/online-courses')}>
+                        <Link href="/online-courses">Online Courses</Link>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton asChild>
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                            <Linkedin className="h-4 w-4" />
+                            LinkedIn
+                        </a>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                   <SidebarMenuSubItem>
+                    <SidebarMenuSubButton asChild>
+                        <a href="https://www.indeed.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                            <Building2 className="h-4 w-4" />
+                            Indeed
+                        </a>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                   <SidebarMenuSubItem>
+                    <SidebarMenuSubButton asChild>
+                        <a href="https://www.glassdoor.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                            <GraduationCap className="h-4 w-4" />
+                            Glassdoor
+                        </a>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                 </SidebarMenuSub>
