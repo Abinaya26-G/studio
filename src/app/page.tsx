@@ -1,4 +1,6 @@
 
+'use client';
+
 import Image from "next/image";
 import {
   SidebarProvider,
@@ -11,9 +13,46 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Flame } from "lucide-react";
+import { useState, useEffect } from "react";
+import { differenceInCalendarDays, startOfToday } from 'date-fns';
 
 function Streak() {
-  const streakDays = 7; // Example streak
+  const [streakDays, setStreakDays] = useState(0);
+
+  useEffect(() => {
+    const today = startOfToday();
+    const storedStreak = localStorage.getItem("streakData");
+    let currentStreak = 0;
+    let lastLoginDate = today;
+
+    if (storedStreak) {
+      const { streak, lastLogin } = JSON.parse(storedStreak);
+      const lastLoginDateObj = new Date(lastLogin);
+      const daysDifference = differenceInCalendarDays(today, lastLoginDateObj);
+
+      if (daysDifference === 1) {
+        // Logged in yesterday, increment streak
+        currentStreak = streak + 1;
+      } else if (daysDifference > 1) {
+        // Missed more than a day, reset streak
+        currentStreak = 1;
+      } else {
+        // Logged in today or it's the first day, streak remains the same
+        currentStreak = streak;
+      }
+    } else {
+      // No stored streak, start a new one
+      currentStreak = 1;
+    }
+    
+    setStreakDays(currentStreak);
+    localStorage.setItem(
+      "streakData",
+      JSON.stringify({ streak: currentStreak, lastLogin: today.toISOString() })
+    );
+
+  }, []);
+
   return (
     <Card className="flex flex-col">
       <CardHeader>
@@ -28,7 +67,7 @@ function Streak() {
         </div>
         <p className="text-lg font-semibold">{streakDays}-day streak!</p>
         <p className="text-muted-foreground">
-          Keep it up! You're on fire! 🔥
+          {streakDays > 1 ? "Keep it up! You're on fire! 🔥" : "Keep visiting daily to build your streak!"}
         </p>
       </CardContent>
     </Card>
