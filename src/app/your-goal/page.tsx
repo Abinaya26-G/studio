@@ -1,4 +1,6 @@
 
+'use client';
+
 import {
   SidebarProvider,
   SidebarInset,
@@ -10,9 +12,12 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { Target } from "lucide-react";
 
 export default function YourGoalPage() {
@@ -38,13 +43,17 @@ export default function YourGoalPage() {
                <Card>
                 <CardHeader>
                     <CardTitle className="font-headline text-3xl flex items-center gap-3"><Target/>Your Goal</CardTitle>
-                    <CardDescription>A place to define and focus on your dreams.</CardDescription>
+                    <CardDescription>A place to define and focus on your dreams. Write your dreams here and chase them with all your might! ✨🚀</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-lg text-center text-muted-foreground p-8">
-                        Write your dreams here and chase them with all your might! ✨🚀
-                    </p>
+                    <Textarea
+                        placeholder="Write your dreams here..."
+                        className="min-h-48 resize-none text-base"
+                    />
                 </CardContent>
+                <CardFooter>
+                    <Button>Save Goal</Button>
+                </CardFooter>
                </Card>
             </div>
           </main>
