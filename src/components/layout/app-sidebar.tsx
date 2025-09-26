@@ -6,6 +6,7 @@ import {
   History,
   LayoutDashboard,
   Users,
+  Briefcase,
 } from "lucide-react";
 import {
   Sidebar,
@@ -32,7 +33,7 @@ export function AppSidebar() {
   const { state } = useSidebar();
   const pathname = usePathname();
 
-  const isActive = (path: string) => pathname === path;
+  const isActive = (path: string) => pathname === path || (pathname.startsWith(path) && path !== '/');
 
   return (
     <Sidebar collapsible="icon" variant="sidebar">
@@ -57,7 +58,7 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <Collapsible>
               <CollapsibleTrigger asChild>
-                <SidebarMenuButton tooltip="Resources" className="w-full justify-start">
+                <SidebarMenuButton tooltip="Resources" className="w-full justify-start" isActive={isActive('/resume-building') || isActive('/industry-reports')}>
                   <BookOpen />
                   <span>Resources</span>
                 </SidebarMenuButton>
@@ -70,13 +71,52 @@ export function AppSidebar() {
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
-                    <SidebarMenuSubButton asChild isActive={isActive('/interview-tips')}>
-                      <Link href="/interview-tips">Interview Tips</Link>
+                    <SidebarMenuSubButton asChild isActive={isActive('/industry-reports')}>
+                      <Link href="/industry-reports">Industry Reports</Link>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                </SidebarMenuSub>
+              </CollapsibleContent>
+            </Collapsible>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <Collapsible>
+              <CollapsibleTrigger asChild>
+                <SidebarMenuButton tooltip="Interview Tips" className="w-full justify-start" isActive={isActive('/interview-tips')}>
+                  <Briefcase />
+                  <span>Interview Tips</span>
+                </SidebarMenuButton>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <SidebarMenuSub>
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton asChild isActive={isActive('/interview-tips/general')}>
+                      <Link href="/interview-tips/general">General Tips</Link>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
-                    <SidebarMenuSubButton asChild isActive={isActive('/industry-reports')}>
-                      <Link href="/industry-reports">Industry Reports</Link>
+                    <SidebarMenuSubButton asChild isActive={isActive('/interview-tips/cse')}>
+                      <Link href="/interview-tips/cse">CSE</Link>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton asChild isActive={isActive('/interview-tips/it')}>
+                      <Link href="/interview-tips/it">IT</Link>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton asChild isActive={isActive('/interview-tips/civil')}>
+                      <Link href="/interview-tips/civil">Civil</Link>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                   <SidebarMenuSubItem>
+                    <SidebarMenuSubButton asChild isActive={isActive('/interview-tips/stock-market')}>
+                      <Link href="/interview-tips/stock-market">Stock Market</Link>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                   <SidebarMenuSubItem>
+                    <SidebarMenuSubButton asChild isActive={isActive('/interview-tips/business')}>
+                      <Link href="/interview-tips/business">Business</Link>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                 </SidebarMenuSub>
@@ -104,5 +144,3 @@ export function AppSidebar() {
       </SidebarFooter>
     </Sidebar>
   );
-}
-
