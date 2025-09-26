@@ -165,15 +165,17 @@ export function AppSidebar() {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Experts">
-              <Users />
-              <span>Experts</span>
+            <SidebarMenuButton asChild tooltip="Progress" isActive={isActive('/progress')}>
+              <Link href="/progress">
+                <History />
+                <span>Progress</span>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Progress">
-              <History />
-              <span>Progress</span>
+            <SidebarMenuButton tooltip="Experts">
+              <Users />
+              <span>Experts</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
