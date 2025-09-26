@@ -10,7 +10,8 @@ import {
   Target,
   GraduationCap,
   Building2,
-  Linkedin
+  Linkedin,
+  Gamepad2,
 } from "lucide-react";
 import {
   Sidebar,
@@ -169,6 +170,14 @@ export function AppSidebar() {
               <Link href="/progress">
                 <History />
                 <span>Progress</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+           <SidebarMenuItem>
+            <SidebarMenuButton asChild tooltip="Knowledge Quiz" isActive={isActive('/game')}>
+              <Link href="/game">
+                <Gamepad2 />
+                <span>Knowledge Quiz</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
