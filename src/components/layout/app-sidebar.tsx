@@ -25,10 +25,15 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { useSidebar } from "@/components/ui/sidebar";
-import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function AppSidebar() {
   const { state } = useSidebar();
+  const pathname = usePathname();
+
+  const isActive = (path: string) => pathname === path;
+
   return (
     <Sidebar collapsible="icon" variant="sidebar">
       <SidebarHeader>
@@ -42,12 +47,14 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Dashboard" isActive>
-              <LayoutDashboard />
-              <span>Dashboard</span>
-            </SidebarMenuButton>
+            <Link href="/" legacyBehavior passHref>
+              <SidebarMenuButton asChild tooltip="Dashboard" isActive={isActive('/')}>
+                <LayoutDashboard />
+                <span>Dashboard</span>
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
-          <SidebarMenuItem asChild>
+          <SidebarMenuItem>
             <Collapsible>
               <CollapsibleTrigger asChild>
                 <SidebarMenuButton tooltip="Resources" className="w-full justify-start">
@@ -58,19 +65,25 @@ export function AppSidebar() {
               <CollapsibleContent>
                 <SidebarMenuSub>
                   <SidebarMenuSubItem>
-                    <SidebarMenuSubButton href="#">
-                      Resume Building
-                    </SidebarMenuSubButton>
+                    <Link href="/resume-building" legacyBehavior passHref>
+                      <SidebarMenuSubButton isActive={isActive('/resume-building')}>
+                        Resume Building
+                      </SidebarMenuSubButton>
+                    </Link>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
-                    <SidebarMenuSubButton href="#">
-                      Interview Tips
-                    </SidebarMenuSubButton>
+                    <Link href="/interview-tips" legacyBehavior passHref>
+                      <SidebarMenuSubButton isActive={isActive('/interview-tips')}>
+                        Interview Tips
+                      </SidebarMenuSubButton>
+                    </Link>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
-                    <SidebarMenuSubButton href="#">
-                      Industry Reports
-                    </SidebarMenuSubButton>
+                     <Link href="/industry-reports" legacyBehavior passHref>
+                        <SidebarMenuSubButton isActive={isActive('/industry-reports')}>
+                          Industry Reports
+                        </SidebarMenuSubButton>
+                     </Link>
                   </SidebarMenuSubItem>
                 </SidebarMenuSub>
               </CollapsibleContent>
