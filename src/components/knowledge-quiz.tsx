@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   Card,
   CardContent,
@@ -15,7 +15,7 @@ import { Progress } from '@/components/ui/progress';
 import { BrainCircuit, Check, X, Award, Repeat } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const questions = [
+const allQuestions = [
   {
     question: 'What is the capital of France?',
     options: ['Berlin', 'Madrid', 'Paris', 'Rome'],
@@ -31,7 +31,7 @@ const questions = [
     options: ['Harper Lee', 'Mark Twain', 'J.K. Rowling', 'F. Scott Fitzgerald'],
     answer: 'Harper Lee',
   },
-    {
+  {
     question: "What is the largest mammal in the world?",
     options: ["Elephant", "Blue Whale", "Giraffe", "Great White Shark"],
     answer: "Blue Whale",
@@ -41,17 +41,49 @@ const questions = [
     options: ["Gold", "Oxygen", "Osmium", "Oganesson"],
     answer: "Oxygen",
   },
+  {
+    question: "What is the powerhouse of the cell?",
+    options: ["Nucleus", "Ribosome", "Mitochondrion", "Chloroplast"],
+    answer: "Mitochondrion",
+  },
+  {
+    question: "Which country is home to the kangaroo?",
+    options: ["South Africa", "India", "Australia", "Mexico"],
+    answer: "Australia",
+  },
+  {
+    question: "What is the hardest natural substance on Earth?",
+    options: ["Gold", "Iron", "Diamond", "Quartz"],
+    answer: "Diamond",
+  },
+  {
+    question: "In which year did the Titanic sink?",
+    options: ["1905", "1912", "1918", "1923"],
+    answer: "1912",
+  },
+  {
+    question: "Who painted the Mona Lisa?",
+    options: ["Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Claude Monet"],
+    answer: "Leonardo da Vinci",
+  },
 ];
 
+const shuffleArray = (array: any[]) => {
+    return array.map(value => ({ value, sort: Math.random() }))
+      .sort((a, b) => a.sort - b.sort)
+      .map(({ value }) => value);
+}
+
 export function KnowledgeQuiz() {
+  const [questions, setQuestions] = useState(() => shuffleArray(allQuestions));
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [answerStatus, setAnswerStatus] = useState<'correct' | 'incorrect' | null>(null);
   const [isFinished, setIsFinished] = useState(false);
 
-  const currentQuestion = useMemo(() => questions[currentQuestionIndex], [currentQuestionIndex]);
-  const progress = useMemo(() => ((currentQuestionIndex + 1) / questions.length) * 100, [currentQuestionIndex]);
+  const currentQuestion = useMemo(() => questions[currentQuestionIndex], [currentQuestionIndex, questions]);
+  const progress = useMemo(() => ((currentQuestionIndex + 1) / questions.length) * 100, [currentQuestionIndex, questions.length]);
 
   const handleAnswerSelect = (answer: string) => {
     if (answerStatus) return; // Prevent changing answer after submission
@@ -76,6 +108,7 @@ export function KnowledgeQuiz() {
   };
   
   const handleRestart = () => {
+    setQuestions(shuffleArray(allQuestions));
     setCurrentQuestionIndex(0);
     setScore(0);
     setSelectedAnswer(null);
