@@ -75,12 +75,18 @@ const shuffleArray = (array: any[]) => {
 }
 
 export function KnowledgeQuiz() {
-  const [questions, setQuestions] = useState(() => shuffleArray(allQuestions));
+  const [questions, setQuestions] = useState(allQuestions);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [answerStatus, setAnswerStatus] = useState<'correct' | 'incorrect' | null>(null);
   const [isFinished, setIsFinished] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+    setQuestions(shuffleArray(allQuestions));
+  }, []);
 
   const currentQuestion = useMemo(() => questions[currentQuestionIndex], [currentQuestionIndex, questions]);
   const progress = useMemo(() => ((currentQuestionIndex + 1) / questions.length) * 100, [currentQuestionIndex, questions.length]);
@@ -116,6 +122,10 @@ export function KnowledgeQuiz() {
     setIsFinished(false);
   }
 
+  if (!isClient) {
+    return null; // Render nothing on the server to avoid mismatch
+  }
+  
   if (isFinished) {
     return (
         <Card className="animate-in fade-in-50">
