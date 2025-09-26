@@ -2,4 +2,5 @@
 import { redirect } from 'next/navigation'
 
 export default function InterviewTipsPage() {
-  redirect('/
+  redirect('/interview-tips/general');
+}

@@ -47,4 +47,7 @@ export default function CSEInterviewTipsPage() {
             </div>
           </main>
         </div>
-      </
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}

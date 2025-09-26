@@ -45,3 +45,9 @@ export default function CivilInterviewTipsPage() {
                 </CardContent>
                </Card>
             </div>
+          </main>
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
