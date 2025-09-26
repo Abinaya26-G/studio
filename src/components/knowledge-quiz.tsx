@@ -68,14 +68,35 @@ const allQuestions = [
   },
 ];
 
-const shuffleArray = (array: any[]) => {
-    return array.map(value => ({ value, sort: Math.random() }))
-      .sort((a, b) => a.sort - b.sort)
-      .map(({ value }) => value);
-}
+const QUIZ_STORAGE_KEY = 'answeredQuizQuestions';
+const QUIZ_LENGTH = 10;
+
+const shuffleArray = <T,>(array: T[]): T[] => {
+  return [...array].sort(() => Math.random() - 0.5);
+};
+
+const getNewQuestions = (): typeof allQuestions => {
+  try {
+    const answeredQuestionsStr = localStorage.getItem(QUIZ_STORAGE_KEY);
+    const answeredQuestions: string[] = answeredQuestionsStr ? JSON.parse(answeredQuestionsStr) : [];
+
+    const unseenQuestions = allQuestions.filter(q => !answeredQuestions.includes(q.question));
+
+    if (unseenQuestions.length < QUIZ_LENGTH) {
+      localStorage.removeItem(QUIZ_STORAGE_KEY);
+      return shuffleArray(allQuestions).slice(0, QUIZ_LENGTH);
+    }
+
+    return shuffleArray(unseenQuestions).slice(0, QUIZ_LENGTH);
+  } catch (error) {
+    console.error("Failed to process quiz questions from localStorage", error);
+    return shuffleArray(allQuestions).slice(0, QUIZ_LENGTH);
+  }
+};
+
 
 export function KnowledgeQuiz() {
-  const [questions, setQuestions] = useState(allQuestions);
+  const [questions, setQuestions] = useState<typeof allQuestions>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
@@ -85,14 +106,14 @@ export function KnowledgeQuiz() {
 
   useEffect(() => {
     setIsClient(true);
-    setQuestions(shuffleArray(allQuestions));
+    setQuestions(getNewQuestions());
   }, []);
 
   const currentQuestion = useMemo(() => questions[currentQuestionIndex], [currentQuestionIndex, questions]);
   const progress = useMemo(() => ((currentQuestionIndex + 1) / questions.length) * 100, [currentQuestionIndex, questions.length]);
 
   const handleAnswerSelect = (answer: string) => {
-    if (answerStatus) return; // Prevent changing answer after submission
+    if (answerStatus) return; 
 
     setSelectedAnswer(answer);
     if (answer === currentQuestion.answer) {
@@ -109,12 +130,21 @@ export function KnowledgeQuiz() {
     if (currentQuestionIndex < questions.length - 1) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     } else {
+      try {
+        const answeredQuestionsStr = localStorage.getItem(QUIZ_STORAGE_KEY);
+        const answeredQuestions: string[] = answeredQuestionsStr ? JSON.parse(answeredQuestionsStr) : [];
+        const newAnswered = questions.map(q => q.question);
+        const allAnswered = [...new Set([...answeredQuestions, ...newAnswered])];
+        localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(allAnswered));
+      } catch(error) {
+        console.error("Failed to save answered questions to localStorage", error);
+      }
       setIsFinished(true);
     }
   };
   
   const handleRestart = () => {
-    setQuestions(shuffleArray(allQuestions));
+    setQuestions(getNewQuestions());
     setCurrentQuestionIndex(0);
     setScore(0);
     setSelectedAnswer(null);
@@ -122,8 +152,8 @@ export function KnowledgeQuiz() {
     setIsFinished(false);
   }
 
-  if (!isClient) {
-    return null; // Render nothing on the server to avoid mismatch
+  if (!isClient || questions.length === 0) {
+    return null; 
   }
   
   if (isFinished) {
