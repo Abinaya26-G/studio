@@ -47,12 +47,12 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/" legacyBehavior passHref>
-              <SidebarMenuButton asChild tooltip="Dashboard" isActive={isActive('/')}>
+            <SidebarMenuButton asChild tooltip="Dashboard" isActive={isActive('/')}>
+              <Link href="/">
                 <LayoutDashboard />
                 <span>Dashboard</span>
-              </SidebarMenuButton>
-            </Link>
+              </Link>
+            </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <Collapsible>
@@ -65,25 +65,19 @@ export function AppSidebar() {
               <CollapsibleContent>
                 <SidebarMenuSub>
                   <SidebarMenuSubItem>
-                    <Link href="/resume-building" legacyBehavior passHref>
-                      <SidebarMenuSubButton isActive={isActive('/resume-building')}>
-                        Resume Building
-                      </SidebarMenuSubButton>
-                    </Link>
+                    <SidebarMenuSubButton asChild isActive={isActive('/resume-building')}>
+                      <Link href="/resume-building">Resume Building</Link>
+                    </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
-                    <Link href="/interview-tips" legacyBehavior passHref>
-                      <SidebarMenuSubButton isActive={isActive('/interview-tips')}>
-                        Interview Tips
-                      </SidebarMenuSubButton>
-                    </Link>
+                    <SidebarMenuSubButton asChild isActive={isActive('/interview-tips')}>
+                      <Link href="/interview-tips">Interview Tips</Link>
+                    </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
-                     <Link href="/industry-reports" legacyBehavior passHref>
-                        <SidebarMenuSubButton isActive={isActive('/industry-reports')}>
-                          Industry Reports
-                        </SidebarMenuSubButton>
-                     </Link>
+                    <SidebarMenuSubButton asChild isActive={isActive('/industry-reports')}>
+                      <Link href="/industry-reports">Industry Reports</Link>
+                    </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                 </SidebarMenuSub>
               </CollapsibleContent>
@@ -111,3 +105,4 @@ export function AppSidebar() {
     </Sidebar>
   );
 }
+
