@@ -63,7 +63,7 @@ function Streak() {
   return (
     <Card className="flex flex-col">
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">Your Streak</CardTitle>
+        <CardTitle className="font-headline text-2xl">Your Streak 🔥</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
         <div className="relative">
@@ -119,7 +119,7 @@ export default function Home() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                       <div className="absolute bottom-0 left-0 p-6">
                         <h2 className="font-headline text-3xl font-bold text-white md:text-4xl">
-                          Find Your Future
+                          Find Your Future ✨
                         </h2>
                         <p className="mt-2 max-w-lg text-gray-200">
                           Answer a few questions to get personalized career suggestions from our AI.

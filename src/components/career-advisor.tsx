@@ -80,7 +80,7 @@ export function CareerAdvisor() {
     <div className="space-y-8">
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline text-2xl">Discover Your Path</CardTitle>
+          <CardTitle className="font-headline text-2xl">Discover Your Path 🧭</CardTitle>
           <CardDescription>
             Tell us about yourself, and our AI will suggest potential career paths.
           </CardDescription>
@@ -163,7 +163,7 @@ export function CareerAdvisor() {
         <Card className="animate-in fade-in-50">
           <CardHeader>
             <CardTitle className="font-headline text-2xl">
-              Your AI-Powered Career Suggestions
+              Your AI-Powered Career Suggestions 🤖
             </CardTitle>
             <CardDescription>
               Based on your interests and personality, here are some paths you might enjoy.

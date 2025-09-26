@@ -48,7 +48,7 @@ export default function GeneralInterviewTipsPage() {
             <div className="mx-auto max-w-3xl space-y-8">
                <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline text-3xl flex items-center gap-3">Ace Your Next Interview</CardTitle>
+                    <CardTitle className="font-headline text-3xl flex items-center gap-3">Ace Your Next Interview 💼</CardTitle>
                     <CardDescription>Follow these general tips to make a great impression in any interview.</CardDescription>
                 </CardHeader>
                 <CardContent>

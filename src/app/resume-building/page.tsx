@@ -62,7 +62,7 @@ export default function ResumeBuildingPage() {
             <div className="mx-auto max-w-5xl space-y-8">
               <div className="space-y-2">
                 <h2 className="font-headline text-3xl font-bold">
-                  Resume Templates
+                  Resume Templates 📄
                 </h2>
                 <p className="text-muted-foreground">
                   Browse our templates to find the perfect starting point for your resume.
