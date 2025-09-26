@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   Users,
   Briefcase,
+  Target,
 } from "lucide-react";
 import {
   Sidebar,
@@ -123,6 +124,14 @@ export function AppSidebar() {
               </CollapsibleContent>
             </Collapsible>
           </SidebarMenuItem>
+           <SidebarMenuItem>
+            <SidebarMenuButton asChild tooltip="Your Goal" isActive={isActive('/your-goal')}>
+              <Link href="/your-goal">
+                <Target />
+                <span>Your Goal</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton tooltip="Experts">
               <Users />
@@ -144,3 +153,4 @@ export function AppSidebar() {
       </SidebarFooter>
     </Sidebar>
   );
+}
